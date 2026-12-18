@@ -120,6 +120,22 @@ class StandardDiscount(DiscountPolicy):
         return self._apply(gross, self.percent)
 
 
+class BulkOrderDiscount(StandardDiscount):
+    """Same as Standard, plus an extra percent when the total quantity reaches min_qty (overriding)."""
+
+    def __init__(self, percent=0, min_qty: int = 20, extra=2):
+        super().__init__(percent)
+        self.min_qty = min_qty
+        self.extra = to_decimal(extra)
+
+    def net_amount(self, gross, total_qty: int = 0) -> Decimal:
+        percent = self.percent + (self.extra if total_qty >= self.min_qty else Decimal("0"))
+        return self._apply(gross, percent)
+
+    def __repr__(self) -> str:
+        return f"BulkOrderDiscount({self.percent}, min_qty={self.min_qty}, extra={self.extra})"
+
+
 # --------------------------------------------------------------------------- entities
 class Product:
     """Stock is private (name-mangled) and only changes through reduce_stock()."""
