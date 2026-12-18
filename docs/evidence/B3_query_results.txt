@@ -1,0 +1,106 @@
+
+=== QuickDeal B3: SQL queries, joins, aggregates, views and indexes
+
+=== Q1. Non-cancelled orders with customer name, status and net amount, highest net first (JOIN, WHERE, ORDER BY)
+> SELECT o.order_id, ...
+  order_id | customer          | status    | net_amount
+  ---------+-------------------+-----------+-----------
+  1001     | Apex Solutions    | Shipped   | 127300.00 
+  1003     | Nova Healthcare   | Shipped   | 114750.00 
+  1005     | Orion Education   | Submitted | 76000.00  
+  1002     | BrightEdge Retail | Submitted | 43000.00  
+  1006     | BrightEdge Retail | Shipped   | 42500.00  
+  (5 rows)
+
+=== Q2. Industries of customers with at least one non-cancelled order, alphabetical (DISTINCT)
+> SELECT DISTINCT c.industry ...
+  industry   
+  -----------
+  Education  
+  Healthcare 
+  IT Services
+  Retail     
+  (4 rows)
+
+=== Q3. Customers with number of non-cancelled orders and total net, only total net above 80,000 (GROUP BY, HAVING)
+> SELECT c.name AS customer, ...
+  customer          | orders | total_net
+  ------------------+--------+----------
+  Apex Solutions    | 1      | 127300.00
+  Nova Healthcare   | 1      | 114750.00
+  BrightEdge Retail | 2      | 85500.00 
+  (3 rows)
+
+=== Q4. Top 3 products by total quantity in non-cancelled orders; ties by product name A-Z (JOIN, SUM, ORDER BY, LIMIT)
+> SELECT p.name AS product, ...
+  product             | total_qty
+  --------------------+----------
+  Wireless Mouse      | 15       
+  Mechanical Keyboard | 14       
+  Monitor 27 inch     | 7        
+  (3 rows)
+
+=== Q5. Products never sold in a non-cancelled order (subquery)
+> SELECT p.product_code, p.name ...
+  product_code | name     
+  -------------+----------
+  P006         | HD Webcam
+  (1 row)
+
+=== Q6. Category summary: product count, average, minimum and maximum price, total stock (COUNT, AVG, MIN, MAX, SUM)
+> SELECT cat.category_name AS category, ...
+  category    | products | avg_price | min_price | max_price | total_stock
+  ------------+----------+-----------+-----------+-----------+------------
+  Accessories | 4        | 3575.00   | 800.00    | 7500.00   | 490        
+  Computers   | 1        | 65000.00  | 65000.00  | 65000.00  | 40         
+  Displays    | 1        | 18000.00  | 18000.00  | 18000.00  | 60         
+  (3 rows)
+
+=== Q7. Every customer with order count incl. cancelled, after inserting Zenith Logistics; then delete it (LEFT JOIN, INSERT, DELETE)
+> INSERT INTO customers (name, industry, city, email) ...
+  1 row affected
+> SELECT c.name AS customer, ...
+  customer          | order_count
+  ------------------+------------
+  Apex Solutions    | 2          
+  BrightEdge Retail | 2          
+  Nova Healthcare   | 1          
+  Orion Education   | 1          
+  Zenith Logistics  | 0          
+  (5 rows)
+> DELETE FROM customers WHERE email = 'accounts@zenith.example';
+  1 row affected
+
+=== Q8. View and index
+> CREATE VIEW v_order_summary AS ...
+  OK
+> SELECT * FROM v_order_summary WHERE priority = 'High Value';
+  order_id | customer_name   | status  | gross_amount | discount_percent | net_amount | priority  
+  ---------+-----------------+---------+--------------+------------------+------------+-----------
+  1001     | Apex Solutions  | Shipped | 134000.00    | 5.0              | 127300.00  | High Value
+  1003     | Nova Healthcare | Shipped | 127500.00    | 10.0             | 114750.00  | High Value
+  (2 rows)
+
+=== Query plan for Q3 BEFORE the index (statistics refreshed with ANALYZE so the planner sees real row counts)
+> ANALYZE;
+  OK
+> EXPLAIN QUERY PLAN ...
+  SCAN i
+  BLOOM FILTER ON o (order_id=?)
+  SEARCH o USING INTEGER PRIMARY KEY (rowid=?)
+  SEARCH c USING INTEGER PRIMARY KEY (rowid=?)
+  USE TEMP B-TREE FOR GROUP BY
+  USE TEMP B-TREE FOR count(DISTINCT)
+  USE TEMP B-TREE FOR ORDER BY
+> CREATE INDEX idx_orders_customer ON orders (customer_id);
+  OK
+
+=== Query plan for Q3 AFTER the index
+> ANALYZE;
+  OK
+> EXPLAIN QUERY PLAN ...
+  SCAN c
+  SEARCH o USING INDEX idx_orders_customer (customer_id=?)
+  SEARCH i USING INDEX sqlite_autoindex_order_items_1 (order_id=?)
+  USE TEMP B-TREE FOR count(DISTINCT)
+  USE TEMP B-TREE FOR ORDER BY
