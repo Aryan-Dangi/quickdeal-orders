@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import security  # noqa: E402
 from main import QuickDealApp  # noqa: E402
-from models import (AccessDeniedError, Customer, DuplicateRecordError, InsufficientStockError,  # noqa: E402
+from models import (AccessDeniedError, BulkOrderDiscount, Customer, DuplicateRecordError, InsufficientStockError,  # noqa: E402
                     InvalidDiscountError, Order, OrderStateError, Product, RecordInUseError,
                     StandardDiscount, User, priority_for)
 from repository import connect, create_schema  # noqa: E402
@@ -68,6 +68,21 @@ class DiscountPolicyTests(unittest.TestCase):
         for bad in (-1, "abc", "nan"):
             with self.assertRaises(InvalidDiscountError):
                 StandardDiscount(bad)
+
+    def test_tc02_bulk_discount_applies(self):
+        self.assertEqual(BulkOrderDiscount().net_amount(50000, 20), Decimal("49000.00"))
+
+    def test_tc03_bulk_discount_does_not_apply(self):
+        self.assertEqual(BulkOrderDiscount().net_amount(50000, 19), Decimal("50000.00"))
+
+    def test_polymorphism_same_call_different_policies(self):
+        policies = [StandardDiscount(10), BulkOrderDiscount(5)]
+        self.assertEqual([p.net_amount(100000, 25) for p in policies],
+                         [Decimal("90000.00"), Decimal("93000.00")])
+
+    def test_bulk_validates_percent(self):
+        with self.assertRaises(InvalidDiscountError):
+            BulkOrderDiscount(31)
 
     def test_blank_discount_counts_as_zero(self):
         self.assertEqual(StandardDiscount(None).percent, Decimal("0"))
