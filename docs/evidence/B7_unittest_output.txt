@@ -1,0 +1,34 @@
+test_blank_discount_counts_as_zero (tests.test_quickdeal.DiscountPolicyTests.test_blank_discount_counts_as_zero) ... ok
+test_bulk_validates_percent (tests.test_quickdeal.DiscountPolicyTests.test_bulk_validates_percent) ... ok
+test_polymorphism_same_call_different_policies (tests.test_quickdeal.DiscountPolicyTests.test_polymorphism_same_call_different_policies) ... ok
+test_tc01_standard_discount (tests.test_quickdeal.DiscountPolicyTests.test_tc01_standard_discount) ... ok
+test_tc02_bulk_discount_applies (tests.test_quickdeal.DiscountPolicyTests.test_tc02_bulk_discount_applies) ... ok
+test_tc03_bulk_discount_does_not_apply (tests.test_quickdeal.DiscountPolicyTests.test_tc03_bulk_discount_does_not_apply) ... ok
+test_tc04_invalid_discount (tests.test_quickdeal.DiscountPolicyTests.test_tc04_invalid_discount) ... ok
+test_cancel_rules (tests.test_quickdeal.OrderServiceTests.test_cancel_rules) ... ok
+test_place_order_s4_values (tests.test_quickdeal.OrderServiceTests.test_place_order_s4_values) ... ok
+test_rbac_discount_clerk_denied_manager_allowed (tests.test_quickdeal.OrderServiceTests.test_rbac_discount_clerk_denied_manager_allowed) ... ok
+test_report_summary_s3 (tests.test_quickdeal.OrderServiceTests.test_report_summary_s3) ... ok
+test_ship_reduces_stock_and_second_ship_fails (tests.test_quickdeal.OrderServiceTests.test_ship_reduces_stock_and_second_ship_fails) ... ok
+test_tc08_rollback_on_failed_shipping (tests.test_quickdeal.OrderServiceTests.test_tc08_rollback_on_failed_shipping) ... ok
+test_b4_sample_order_amounts (tests.test_quickdeal.OrderTests.test_b4_sample_order_amounts) ... ok
+test_quantity_must_be_positive (tests.test_quickdeal.OrderTests.test_quantity_must_be_positive) ... ok
+test_tc07_duplicate_item (tests.test_quickdeal.OrderTests.test_tc07_duplicate_item) ... ok
+test_tc10_priority_label (tests.test_quickdeal.OrderTests.test_tc10_priority_label) ... ok
+test_constructor_validation (tests.test_quickdeal.ProductTests.test_constructor_validation) ... ok
+test_stock_is_encapsulated (tests.test_quickdeal.ProductTests.test_stock_is_encapsulated) ... ok
+test_tc05_reduce_stock (tests.test_quickdeal.ProductTests.test_tc05_reduce_stock) ... ok
+test_tc06_insufficient_stock_keeps_stock (tests.test_quickdeal.ProductTests.test_tc06_insufficient_stock_keeps_stock) ... ok
+test_scenario_s1_to_s11 (tests.test_quickdeal.ScenarioS1toS11Test.test_scenario_s1_to_s11) ... ok
+test_salted_hashes_differ_for_same_password (tests.test_quickdeal.SecurityTests.test_salted_hashes_differ_for_same_password) ... ok
+test_seeded_users_are_locked_until_password_set (tests.test_quickdeal.SecurityTests.test_seeded_users_are_locked_until_password_set) ... ok
+test_sql_injection_text_is_plain_data (tests.test_quickdeal.SecurityTests.test_sql_injection_text_is_plain_data) ... ok
+test_constraints (tests.test_quickdeal.SeedAndConstraintTests.test_constraints) ... ok
+test_control_totals (tests.test_quickdeal.SeedAndConstraintTests.test_control_totals) ... ok
+test_duplicate_email_adds_no_row (tests.test_quickdeal.SeedAndConstraintTests.test_duplicate_email_adds_no_row) ... ok
+test_tc09_foreign_key_protects_customer (tests.test_quickdeal.SeedAndConstraintTests.test_tc09_foreign_key_protects_customer) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 0.786s
+
+OK

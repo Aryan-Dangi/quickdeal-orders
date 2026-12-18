@@ -1,0 +1,59 @@
+
+=== B2 Constraint tests
+  1 Insert a product with unit_price = -5
+    -> IntegrityError: CHECK constraint failed: unit_price > 0
+  2 Insert a second product with code P001
+    -> IntegrityError: UNIQUE constraint failed: products.product_code
+  3 Insert an order for customer_id = 99
+    -> IntegrityError: FOREIGN KEY constraint failed
+  4 Insert an order with discount_percent = 35
+    -> IntegrityError: CHECK constraint failed: discount_percent BETWEEN 0 AND 30
+  5 Insert a second item for the same order and product
+    -> IntegrityError: UNIQUE constraint failed: order_items.order_id, order_items.product_id
+
+=== B4 Object-oriented design (Python shell samples)
+  o.gross(), o.net(), o.priority()
+    -> 134000.00, 127300.00, High Value
+  o.add_item(mouse, 1)
+    -> ValueError: Duplicate product P002 in order
+  StandardDiscount(35)
+    -> InvalidDiscountError: Discount must be between 0 and 30 percent.
+  BulkOrderDiscount().net_amount(50000, 20)
+    -> 49000.00
+  BulkOrderDiscount().net_amount(50000, 19)
+    -> 50000.00
+  [p.net_amount(100000, 25) for p in [StandardDiscount(10), BulkOrderDiscount(5)]]
+    -> 90000.00 and 93000.00
+  laptop.reduce_stock(50) when stock is 40
+    -> InsufficientStockError: Insufficient stock for Laptop Pro 14. Available: 40, Requested: 50
+  str(o)
+    -> Order (new) | Apex Solutions | Draft | Gross 134000.00 | Discount 5.00% | Net 127300.00 | High Value
+
+=== B6 Transactions, error handling and logging
+  1 Before S9: P003 = 110, P001 = 40
+  1 Ship order 1008
+    -> InsufficientStockError: Insufficient stock for Laptop Pro 14. Available: 40, Requested: 50
+    After rollback: P003 = 110, P001 = 40, order 1008 status = Submitted
+  2 Inside the transaction: Wireless Mouse 880.00, Mechanical Keyboard 3850.00, USB-C Dock 8250.00, HD Webcam 2750.00
+    After ROLLBACK:         Wireless Mouse 800.00, Mechanical Keyboard 3500.00, USB-C Dock 7500.00, HD Webcam 2500.00
+  3 Delete customer 1 (Apex Solutions)
+    -> RecordInUseError: Customer has orders and cannot be deleted.
+    Customer 1 still present: True
+  4 Add customer Apex Trading with email accounts@apex.example
+    -> DuplicateRecordError: A customer with this email already exists. No row is added.
+    Customers in table: 4
+  5 Ship order 1002 a second time
+    -> OrderStateError: Order 1002 is already Shipped.
+
+=== B8 Database and application security
+  Search customer text: ' OR '1'='1
+    -> No customers found.
+  users table after setting the SAME password for both users:
+    1 | meera | CLERK | pbkdf2_sha256$600000$9867944910efdeac49a798f99d77d7f9$8781f9... (118 chars)
+    2 | karthik | MANAGER | pbkdf2_sha256$600000$2215be41fd2f03a5afa18f22f09e1853$ec6a62... (118 chars)
+  Clerk (meera) gives a 20 percent discount
+    -> AccessDeniedError: Discounts above 10% need a MANAGER login. Order not created.
+  Karthik (MANAGER) gives a 20 percent discount for customer 1
+    -> Order 1007 | Apex Solutions | Submitted | Gross 65000.00 | Discount 20.00% | Net 52000.00 | Standard
+
+Log lines written to docs\evidence\demo_app.log
