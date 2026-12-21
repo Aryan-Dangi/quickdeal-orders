@@ -107,12 +107,14 @@ PS C:\SalesforceProjects\quickdeal-orders> py main.py --init
 - `schema.sql` has no Zone.Identifier mark (it is not flagged as downloaded). No Defender events were found.
 - The laptop runs **Kaspersky Endpoint Security 21.17**, centrally managed by IT through `klnagent`, plus SonicWall Client Protection.
 
-**Likely cause (not yet confirmed):** a Kaspersky Host Intrusion Prevention or Application Control rule is blocking python.exe from reading `.sql` files when Python is started with a script.
+- Re-test on 2026-12-21: script-run python is denied on **any** `.sql` file in **any** folder, while a `.txt` copy of the same content reads fine. The ACL on `schema.sql` is normal. No Kaspersky event-log entries were found. The probe files were deleted afterwards.
+
+**Likely cause (not yet confirmed):** an endpoint-security rule based on file extension (Kaspersky, SonicWall or another IT-managed DLP agent) blocks python.exe from reading `.sql` files when Python is started with a script. Renaming the files to `.txt` would get past it, but that is a bypass of a managed control and was deliberately not done.
 
 **Decision:** we will not work around it locally, because that would mean bypassing a managed security control. The fix is an IT exception.
 
 **IT ticket text**
-> Kaspersky Endpoint Security (or SonicWall) blocks Python scripts from reading `.sql` files in `C:\SalesforceProjects\quickdeal-orders` (PermissionError Errno 13 on `py main.py --init`). This is a LevelShift trainee assessment with synthetic data only. Please allow the Python 3.15 `python.exe` to read that folder, or add a trusted exception for it.
+> An endpoint-security rule (Kaspersky, SonicWall or DLP) blocks Python scripts from reading any `.sql` file, for example in `C:\SalesforceProjects\quickdeal-orders` (PermissionError Errno 13 on `py main.py --init`). This is a LevelShift trainee assessment with synthetic data only. Please allow the Python 3.15 `python.exe` to read that folder, or add a trusted exception for it.
 
 To confirm first: Kaspersky UI → Reports → Host Intrusion Prevention or Application Control → look for a blocked entry for `python.exe` and `schema.sql`.
 
