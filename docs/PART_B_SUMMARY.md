@@ -1,7 +1,8 @@
 # QuickDeal Part B: Full Status Report (context handover)
 
 > Paste this whole file into a new Claude session to restore context.
-> Last updated: 2026-12-18. Source of truth: `QuickDeal_Mini_Project_Assessment.pdf`, Part B (B1 to B9, 50 marks).
+> Last updated: 2026-12-21. Source of truth: `QuickDeal_Mini_Project_Assessment.pdf`, Part B (B1 to B9, 50 marks).
+> Combined A+B status and tracking files: `C:\SalesforceProjects\QuickDeal\submission\` (FINAL_SUBMISSION_REPORT.md). Re-checked 2026-12-21: 29/29 tests pass; `--init` still blocked; Part B stays Python + SQLite (no Java/MySQL code exists).
 
 ---
 
