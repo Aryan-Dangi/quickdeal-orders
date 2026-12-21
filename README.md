@@ -13,7 +13,8 @@ A Python + SQLite command-line application for the QuickDeal Sales Order & Inven
 | `main.py` | Login and menu (presentation tier) and command-line options |
 | `tests/test_quickdeal.py` | 29 unittest tests on `:memory:` including the S1 to S11 integration test |
 | `sql/b3_queries.sql`, `tools/` | B3 queries and the scripts that produce the evidence in `docs/evidence/` |
-| `docs/` | Requirements, ER diagram, architecture, SDLC, normalisation, SQL, OOP, ACID, test report, debugging log, security, REST |
+| `docs/` | Requirements, ER diagram, architecture, SDLC, normalisation, SQL, OOP, ACID, test report, debugging log, security, REST, S1 to S11 runbook |
+| `docs/evidence/` | Captured outputs and terminal screenshots (index in `docs/evidence/README.md`) |
 | `samples/` | `app.log` and `report.json` from a scenario S1 to S11 run |
 
 ## Setup
@@ -24,6 +25,16 @@ git clone <repository-url> quickdeal-orders
 cd quickdeal-orders
 python --version            # on Windows you can use: py --version
 ```
+
+### Virtual environment (recommended)
+The app uses only the standard library, so there is nothing to install; the venv just pins the interpreter.
+```bash
+python -m venv .venv
+# Windows PowerShell:  .venv\Scripts\Activate.ps1      (or call .venv\Scripts\python.exe directly)
+# macOS / Linux:       source .venv/bin/activate
+python -c "import sys, sqlite3; print(sys.executable, sqlite3.sqlite_version)"
+```
+`.venv/` is git-ignored. `requirements.txt` is not needed: there are no third-party packages.
 
 ## Create the database and set passwords
 ```bash
@@ -66,5 +77,5 @@ R1 one product per order (dict + set + UNIQUE), R2 net = gross x (1 - discount/1
 
 ## Troubleshooting
 - **Windows: `python` fails with "Failed to import encodings module"**: use `py` instead (for example `py main.py --init`).
-- **`PermissionError: [Errno 13]` on `schema.sql` during `--init`**: on the development machine a local security control blocked script runs from reading `.sql` files, while `python -m unittest` worked. Run the command from your own terminal, or ask IT. Do not change the file permissions.
+- **`PermissionError: [Errno 13]` on `schema.sql` during `--init`**: on the development laptop an IT-managed endpoint rule stops script-run Python (including a `.venv`) from reading any `.sql` file. `python -m unittest` and the `tools` scripts are not affected. Do not rename files or change permissions to get round it: ask IT for an exception, or run in GitHub Codespaces. Steps are in `docs/13_s1_s11_runbook.md`.
 - **"quickdeal.db has no QuickDeal tables"**: run `python main.py --init`.

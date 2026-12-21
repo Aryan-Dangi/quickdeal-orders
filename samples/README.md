@@ -1,14 +1,10 @@
 # Samples
 
-This folder holds output from a real scenario S1 to S11 run:
+This folder is for output from a real S1 to S11 run:
 
-- `app.log`: copy of the project's app.log after the run (the original is git-ignored)
+- `app.log`: a copy of the project's app.log after the run (the original is git-ignored)
 - `report.json`: written by menu option 9 at step S11
 
-How to produce them:
-```bash
-python main.py --init          # answer yes if asked; set passwords for meera and karthik
-python main.py                 # run steps S1 to S11 from the assessment brief, then 0 Exit
-cp app.log samples/app.log     # Windows: copy app.log samples\app.log
-cp report.json samples/report.json
-```
+**Status (2026-12-21):** not produced yet. `main.py --init` is blocked on the development laptop by an IT-managed rule on `.sql` files (`docs/evidence/screenshots/B5_Init_PermissionError.png`). Nothing here is fabricated: the files will be added only from a real run.
+
+To produce them, follow `docs/13_s1_s11_runbook.md`: fresh `--init`, S1 to S11, copy both files, check the JSON.

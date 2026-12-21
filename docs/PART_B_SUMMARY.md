@@ -15,7 +15,8 @@
 | Code | Done: all of B1 to B9 is implemented |
 | Unit tests | **29/29 pass** (`py -m unittest -v`, about 1 s), including the full S1 to S11 integration test |
 | Evidence | Real outputs saved in `docs/evidence/` |
-| Blocker | `py main.py --init` fails on this laptop with `PermissionError [Errno 13]` reading `schema.sql` (endpoint security, see section 5) |
+| Blocker | `py main.py --init` fails on this laptop with `PermissionError [Errno 13]` reading `schema.sql` (endpoint security, see section 5). It also fails inside the `.venv` |
+| 2026-12-21 update | `.venv` created. 29/29 tests pass in it. 9 terminal screenshots (B2, B3 x4, B5 init failure, B6, B7, B8) are in `docs/evidence/screenshots/`. The live S1–S11 runbook is `docs/13_s1_s11_runbook.md`; the live run waits on an IT exception or Codespaces |
 | Missing deliverables | `samples/app.log` and `samples/report.json` from a real CLI run, plus the GitHub repo link |
 | Part A | Separate project `C:\SalesforceProjects\QuickDeal` (SFDX, org alias `QuickDeal`), summarised in `docs/PART_A_SUMMARY.txt` there |
 

@@ -3,6 +3,8 @@
 - Framework: `unittest`. Every database test uses a fresh `:memory:` database seeded with Section 2 data.
 - Command: `python -m unittest -v` (from the project folder)
 - Run on 2026-12-18 with Python 3.15.2 and SQLite 3.53.4: **29 tests, 29 passed, 0 failed** (0.79 s)
+- Re-run on 2026-12-21 inside the project virtual environment (`.venv\Scripts\python.exe -m unittest -v`, Python 3.15.2): **29/29 passed** (1.1 s). Output: `docs/evidence/B7_unittest_output_venv_2026-12-21.txt`; screenshot: `docs/evidence/screenshots/B7_Unit_Integration_Tests.png`.
+- The live CLI run of S1 to S11 has not been done yet: `--init` is blocked on the development laptop (see `10_debugging_log.md`). The same steps pass through the real menu in IT01.
 - Raw output: [evidence/B7_unittest_output.txt](evidence/B7_unittest_output.txt)
 
 ## Required test cases
