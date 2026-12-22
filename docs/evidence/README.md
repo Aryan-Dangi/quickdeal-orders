@@ -30,9 +30,21 @@
 | B7_Unit_Integration_Tests.png | `python -m unittest -v`: 29 tests, OK (includes the S1 to S11 integration test) |
 | B8_Security_Checks.png | SQL injection text treated as data, salted hashes, Clerk denied / Manager allowed 20% |
 | B5_Init_PermissionError.png | The real `main.py --init` failure on the development laptop (endpoint rule on `.sql` files) |
+| B5_Init_Fresh_Database.png | Codespace: `.venv` interpreter, `python main.py --init` on a fresh database; passwords shown only as `********` |
+| B5_S1_Invalid_Login.png | S1: `Invalid username or password. (Attempt 1 of 3)` |
+| B5_S2_S3_Clerk_Login_and_Initial_Report.png | S2 `Welcome, meera (CLERK)`; S3 total net 403550.00, 5 orders, High Value 2 / Standard 3 |
+| B5_S4_S5_Order_Creation_and_Clerk_Discount_Restriction.png | S4 order 1007, gross 13700.00, net 13015.00; S5 `[DENIED] Discounts above 10% need a MANAGER login.` |
+| B5_S6_S7_Customer_Search_and_Successful_Shipping.png | S6 `3 \| Nova Healthcare \| Healthcare \| Coimbatore`; S7 order 1002 shipped, P003 120 -> 110, P002 200 -> 190 |
+| B5_S8_S9_High_Value_Order_and_Stock_Rollback.png | S8 order 1008, net 3260500.00 High Value; S9 insufficient stock, `Transaction rolled back.`, stock unchanged P003 110 / P001 40 |
+| B5_S10_S11_Order_Cancellation_and_JSON_Export.png | S10 blank reason rejected, then `Order 1007 cancelled.`; S11 `report.json written.` |
+| B9_Report_JSON_Valid.png | `python -m json.tool report.json`: valid JSON; 6 orders, 3664050.0, High Value 3 / Standard 3, top customers |
+| B5_Final_State_and_Tests.png | Database after S11: P001 40, P002 190, P003 110; 1002 Shipped, 1007 Cancelled, 1008 Submitted; 29 tests OK in the Codespace |
+| B5_Manager_Discount_Allowed.png | Extra check after the samples were saved: karthik (MANAGER) gives 20% and order 1009 is created |
 
-## Not yet captured
-- **Live CLI run of S1 to S11** (`B5_S1_...` to `B5_S11_...`), plus `samples/app.log` and `samples/report.json`.
-  - Blocked: `--init` cannot read `schema.sql` on this laptop. This is an IT-managed rule and was deliberately not bypassed.
-  - The same steps pass through the real menu in the integration test IT01.
-  - To produce them, follow `docs/13_s1_s11_runbook.md` after an IT exception, or in GitHub Codespaces.
+## Live CLI run (S1 to S11), 2026-12-22
+- **Where:** a GitHub Codespace on the private repo (Linux, Python 3.14.2 in `.venv`, SQLite 3.45.1). The laptop rule on `.sql` files does not apply there.
+- **What ran:** fresh `--init`, then one `python main.py` session running S1 to S11 in the order the brief gives.
+- **How it was captured:** the session ran in a real console window on the laptop through `gh codespace ssh`. A feeder typed each step's inputs, the app echoed them, and the window was captured after each step.
+- **Passwords:** generated at random in the Codespace and kept in a private file there (mode 600, deleted afterwards). They appear only as `********`.
+- **Samples:** `samples/app.log` and `samples/report.json` were copied from that run unchanged. `report.json` was validated: 6 orders, 3664050.0, by_priority 3/3, Apex Solutions 3387800.0.
+- **Screenshot naming:** where one screen shows two steps, a single screenshot covers both (for example S4_S5), so there are no duplicate images.

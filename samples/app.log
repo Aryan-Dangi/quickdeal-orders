@@ -1,0 +1,17 @@
+2026-12-22 06:45:40 | INFO | Database quickdeal.db created from schema.sql and seed.sql
+2026-12-22 06:45:40 | INFO | Password set for user meera
+2026-12-22 06:45:41 | INFO | Password set for user karthik
+2026-12-22 06:46:34 | WARN | Failed login for username 'meera'
+2026-12-22 06:46:53 | INFO | User meera logged in (CLERK)
+2026-12-22 06:47:33 | INFO | Order 1007 created for customer 2, net 13015.00
+2026-12-22 06:47:54 | WARN | Discount 20.00% denied for role CLERK
+2026-12-22 06:48:42 | INFO | Ship order 1002: P003 stock 120 -> 110 (pending commit)
+2026-12-22 06:48:42 | INFO | Ship order 1002: P002 stock 200 -> 190 (pending commit)
+2026-12-22 06:48:42 | INFO | Order 1002 shipped
+2026-12-22 06:49:00 | INFO | Order 1008 created for customer 1, net 3260500.00
+2026-12-22 06:49:20 | INFO | Ship order 1008: P003 stock 110 -> 107 (pending commit)
+2026-12-22 06:49:20 | ERROR | Ship order 1008 failed: Insufficient stock for Laptop Pro 14. Available: 40, Requested: 50
+2026-12-22 06:49:20 | INFO | Transaction rolled back for order 1008
+2026-12-22 06:49:38 | INFO | Order 1007 cancelled by meera. Reason: Customer changed requirements
+2026-12-22 06:49:56 | INFO | Report exported to report.json (6 orders, net 3664050.00)
+2026-12-22 06:50:15 | INFO | User meera logged out

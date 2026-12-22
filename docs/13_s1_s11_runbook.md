@@ -2,6 +2,8 @@
 
 Use this to run the live CLI demo and capture its evidence. The inputs and expected outputs are taken from the assessment brief.
 
+> **Done on 2026-12-22** in a GitHub Codespace. All steps matched the brief. Evidence: `samples/` and `docs/evidence/screenshots/B5_*.png`. The screenshot names in the table below were the plan; the final files combine two steps per screen (see `docs/evidence/README.md`).
+
 ## 1. Where to run it
 
 On the development laptop, `--init` fails with `PermissionError [Errno 13]` on `schema.sql`. An IT-managed endpoint rule blocks script-run Python from reading `.sql` files (see `10_debugging_log.md` and `evidence/screenshots/B5_Init_PermissionError.png`). Use one of these:
