@@ -12,8 +12,7 @@
 | B3_query_results.txt | `python -m tools.b3_run_queries` | B3 Q1 to Q8, view, query plans before and after the index |
 | B2_B4_B6_B8_demo_output.txt | `python -m tools.run_demos` | B2 constraints, B4 samples, B6 samples 1 to 5, B8 checks |
 | demo_app.log | written by `tools.run_demos` (last run 2026-12-21) | B6 INFO / WARN / ERROR log lines |
-| B7_unittest_output.txt | `python -m unittest -v` (2026-12-18) | B7, 29/29 |
-| B7_unittest_output_2026-12-21.txt / B7_unittest_output_venv_2026-12-21.txt | same, re-run (second file inside `.venv`) | B7, 29/29 |
+| B7_unittest_output_2026-12-21.txt | `python -m unittest -v` (2026-12-21) | B7, 29/29 |
 
 ## Screenshots (`screenshots/`)
 - Captured on 2026-12-21 from real console windows (conhost + PowerShell) with the Windows `PrintWindow` API.

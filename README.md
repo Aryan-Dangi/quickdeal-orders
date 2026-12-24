@@ -77,5 +77,5 @@ R1 one product per order (dict + set + UNIQUE), R2 net = gross x (1 - discount/1
 
 ## Troubleshooting
 - **Windows: `python` fails with "Failed to import encodings module"**: use `py` instead (for example `py main.py --init`).
-- **`PermissionError: [Errno 13]` on `schema.sql` during `--init`**: on the development laptop an IT-managed endpoint rule stops script-run Python (including a `.venv`) from reading any `.sql` file. `python -m unittest` and the `tools` scripts are not affected. Do not rename files or change permissions to get round it: ask IT for an exception, or run in GitHub Codespaces. Steps are in `docs/13_s1_s11_runbook.md`.
+- **`PermissionError: [Errno 13]` on `schema.sql` during `--init`**: on the development laptop an IT-managed endpoint rule stops script-run Python (including a `.venv`) from reading any `.sql` file. `python -m unittest` and the `tools` scripts are not affected. Do not rename files or change permissions to get round it: ask IT for an exception, or run in GitHub Codespaces. The live S1 to S11 run was done in a Codespace (see `docs/evidence/README.md`).
 - **"quickdeal.db has no QuickDeal tables"**: run `python main.py --init`.
